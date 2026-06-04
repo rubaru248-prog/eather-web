@@ -1,0 +1,811 @@
+@layer global {
+  /* dm-sans-300 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 300;
+    src: url("assets/fonts/dm-sans-v16-latin-300.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  /* dm-sans-500 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 500;
+    src: url("assets/fonts/dm-sans-v16-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  /* dm-sans-600 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 600;
+    src: url("assets/fonts/dm-sans-v16-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  /* dm-sans-600italic - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "DM Sans";
+    font-style: italic;
+    font-weight: 600;
+    src: url("assets/fonts/dm-sans-v16-latin-600italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  /* dm-sans-700 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 700;
+    src: url("assets/fonts/dm-sans-v16-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  /* bricolage-grotesque-700 - latin */
+  @font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 700;
+    src: url("assets/fonts/bricolage-grotesque-v8-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+
+  :root {
+    --c-neutral-900: hsl(243, 96%, 9%);
+    --c-neutral-800: hsl(243, 27%, 20%);
+    --c-neutral-700: hsl(243, 23%, 24%);
+    --c-neutral-600: hsl(243, 23%, 30%);
+    --c-neutral-300: hsl(240, 6%, 70%);
+    --c-neutral-200: hsl(250, 6%, 84%);
+    --c-neutral-0: hsl(0, 0%, 100%);
+    --c-orange-500: hsl(28, 100%, 52%);
+    --c-blue-500: hsl(233, 67%, 56%);
+    --c-blue-700: hsl(248, 70%, 36%);
+
+    --color-main-bg: var(--c-neutral-900);
+    --color-text-light: var(--c-neutral-0);
+    --color-text-med-light: var(--c-neutral-200);
+    --color-panel-bg-dark: var(--c-neutral-800);
+    --color-panel-bg-dark-hover: var(--c-neutral-700);
+    --color-panel-bg-med: var(--c-neutral-700);
+    --color-panel-bg-light: var(--c-neutral-600);
+    --color-panel-border: var(--c-neutral-600);
+    --color-button-bg: var(--c-blue-500);
+    --color-button-bg-hover: var(--c-blue-700);
+
+    --fs-96: calc(96 / 16 * 1rem);
+    --fs-52: calc(52 / 16 * 1rem);
+    --fs-32: calc(32 / 16 * 1rem);
+    --fs-28: calc(28 / 16 * 1rem);
+    --fs-20: calc(20 / 16 * 1rem);
+    --fs-18: calc(18 / 16 * 1rem);
+    --fs-16: calc(16 / 16 * 1rem);
+    --fs-14: calc(14 / 16 * 1rem);
+
+    --font-size-h1: var(--fs-52);
+    --font-size-dropdown: var(--fs-14);
+    --font-size-search: var(--fs-20);
+    --font-size-city: var(--fs-28);
+    --font-size-date: var(--fs-18);
+    --font-size-temp: var(--fs-96);
+    --font-size-panel-title: var(--fs-18);
+    --font-size-panel-value: var(--fs-32);
+    --font-size-forecast-title: var(--fs-20);
+    --font-size-forecast-day: var(--fs-18);
+    --font-size-forecast-temp: var(--fs-16);
+    --font-size-forecast-dropdown: var(--fs-16);
+    --font-size-forecast-hour: var(--fs-20);
+
+    @media (width >= calc(700 / 16 * 1rem)) {
+      --font-size-dropdown: var(--fs-16);
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  body {
+    font-family: "DM Sans", Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    background-color: var(--color-main-bg);
+    color: var(--color-text-light);
+    line-height: 1.2;
+    padding-block-end: 80px;
+  }
+
+  h1 {
+    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    width: 100%;
+    border: none;
+  }
+
+  .wrapper {
+    display: grid;
+    grid-template-columns: 1fr calc(100% - 32px) 1fr;
+
+    @media (width >= calc(700 / 16 * 1rem)) {
+      grid-template-columns: 1fr min(calc(100% - 48px), calc(1216 / 16 * 1rem)) 1fr;
+    }
+
+    > * {
+      grid-column: 2;
+    }
+  }
+
+  .visually-hidden {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+
+    &.skip-link:focus {
+      left: 0;
+      width: auto;
+      height: auto;
+      background-color: var(--color-main-bg);
+      color: var(--color-text-light);
+      padding: 10px;
+      border: 2px solid var(--color-text-light);
+    }
+  }
+
+  .main {
+    display: grid;
+    row-gap: 32px;
+  }
+
+  .dashboard {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "current"
+      "daily";
+  }
+
+  .dropdown {
+    background-color: var(--color-panel-bg-dark);
+    color: var(--color-text-light);
+    border: 0;
+    font-size: var(--font-size-dropdown);
+    border-radius: 8px;
+  }
+
+  .block {
+    background-color: var(--color-panel-bg-dark);
+    border: 1px solid var(--color-panel-border);
+    border-radius: 12px;
+  }
+}
+
+@layer component {
+  .header {
+    .header__content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-start: 16px;
+    }
+
+    .header__homelink {
+    }
+
+    .header__logo {
+      width: calc(137 / 16 * 1rem);
+
+      @media (width >= calc(700 / 16 * 1rem)) {
+        width: calc(197 / 16 * 1rem);
+      }
+    }
+
+    .header__dropdown {
+      max-width: 10ch;
+      background-image: url("assets/images/icon-units.svg");
+      background-repeat: no-repeat;
+      background-position: 16px center;
+      padding: 12px 40px;
+    }
+  }
+
+  .hero {
+    .hero__content {
+      display: grid;
+      justify-items: center;
+      padding-block-start: 48px;
+    }
+
+    .hero__title {
+      font-size: var(--font-size-h1);
+      margin-block-end: 48px;
+      text-align: center;
+      line-height: 1.2;
+
+      @media (width < calc(1000 / 16 * 1rem)) {
+        max-width: 15ch;
+      }
+    }
+
+    .hero__search {
+      display: grid;
+      gap: 12px 16px;
+      width: 100%;
+      max-width: calc(656 / 16 * 1rem);
+
+      @media (width >= calc(700 / 16 * 1rem)) {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    .hero__textbox {
+      background-image: url("assets/images/icon-search.svg");
+      background-repeat: no-repeat;
+      background-position: 24px center;
+      background-color: var(--color-panel-bg-dark);
+      font-size: var(--font-size-search);
+      padding: 16px 20px 16px 60px;
+      color: var(--color-text-med-light);
+      border-radius: 12px;
+
+      &:focus {
+        outline: 2px solid var(--color-text-med-light);
+      }
+    }
+
+    .hero__button {
+      background-color: var(--c-blue-500);
+      border-radius: 12px;
+      font-size: var(--font-size-search);
+      color: var(--color-text-light);
+      padding: 16px 24px;
+      transition: background-color 120ms ease-in-out;
+
+      &:hover {
+        background-color: var(--color-button-bg-hover);
+        cursor: pointer;
+      }
+    }
+  }
+
+  .current {
+    grid-area: current;
+
+    .current__weather {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-block-end: 20px;
+      padding: 40px 24px;
+      background-image: url("assets/images/bg-today-small.svg");
+      background-repeat: no-repeat;
+      background-color: var(--c-blue-700);
+      background-size: cover;
+      background-position: center bottom;
+      border-radius: 20px;
+      overflow: clip;
+
+      @media (width >= calc(700 / 16 * 1rem)) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background-image: url("/assets/images/bg-today-large.svg");
+        padding-block: 83px;
+      }
+    }
+
+    .current__location {
+      text-align: center;
+    }
+
+    .current__city {
+      font-size: var(--font-size-city);
+      font-weight: 700;
+      margin-block-end: 12px;
+    }
+
+    .current__date {
+      font-size: var(--font-size-date);
+      color: var(--color-text-med-light);
+    }
+
+    .current__info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .current__icon {
+      width: 120px;
+      height: auto;
+    }
+
+    .current__temp {
+      font-size: var(--font-size-temp);
+      line-height: 1;
+      letter-spacing: -2%;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .current__conditions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+
+      @media (width >= calc(700 / 16 * 1rem)) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .current__condition {
+      padding: 20px;
+    }
+
+    .current__condition-title {
+      font-size: var(--font-size-panel-title);
+      color: var(--color-text-med-light);
+      margin-block-end: 24px;
+    }
+
+    .current__condition-value {
+      font-size: var(--font-size-panel-value);
+      font-weight: 300;
+    }
+  }
+
+  .daily {
+    grid-area: daily;
+
+    .daily__title {
+      font-size: var(--font-size-forecast-title);
+      margin-block-end: 20px;
+    }
+
+    .daily__forecast {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      min-height: calc(166 / 16 * 1rem);
+
+      @media (width >= calc(700 / 16 * 1rem)) {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .daily__day {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .daily__day-title {
+      font-size: var(--font-size-forecast-day);
+    }
+
+    .daily__day-icon {
+      width: 60px;
+      height: auto;
+    }
+
+    .daily__day-temps {
+      justify-self: stretch;
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--font-size-forecast-temp);
+    }
+
+    .daily__day-high {
+    }
+
+    .daily__day-low {
+      color: var(--color-text-med-light);
+    }
+  }
+
+}
+/* =========================
+   PREMIUM ENHANCEMENT LAYER
+   (ADD THIS AT END)
+========================= */
+
+/* خلفية أذكى + فخامة أكثر */
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(41, 10, 10, 0.858), transparent 40%), /* pink */
+    radial-gradient(circle at 85% 10%, rgba(52, 11, 6, 0.943), transparent 45%),  /* orange */
+    radial-gradient(circle at 50% 90%, rgba(168,85,247,0.20), transparent 40%),  /* purple */
+    linear-gradient(180deg, #0b0616, #140a1f);
+}
+
+/* كروت فيها glass effect أقوى */
+.block,
+.current__weather {
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(131, 14, 14, 0.08);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 60px rgba(186, 17, 17, 0.5);
+}
+
+/* =========================
+   🔥 SEARCH BAR BIG & CLEAR
+========================= */
+
+.hero__search {
+  max-width: 720px !important;
+  gap: 16px;
+}
+
+.hero__textbox {
+  font-size: 1.1rem !important;
+  padding: 18px 22px 18px 60px !important;
+  border-radius: 18px !important;
+  background-color: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgb(128, 3, 3);
+  box-shadow: 0 0 0 rgba(104, 8, 8, 0);
+  transition: 0.3s ease;
+}
+
+.hero__textbox:focus {
+  transform: scale(1.02);
+  border-color: #38bdf8;
+  box-shadow: 0 0 25px rgba(56,189,248,0.35);
+}
+
+.hero__button {
+  font-size: 1.05rem !important;
+  padding: 18px 26px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #000000, #1c094a) !important;
+  box-shadow: 0 10px 30px rgba(58, 4, 34, 0.25);
+}
+
+.hero__button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(59,130,246,0.4);
+}
+
+/* =========================
+   TITLE FANCY GLOW
+========================= */
+
+.hero__title {
+  text-shadow: 0 0 25px rgba(96,165,250,0.25);
+}
+
+/* =========================
+   WEATHER ICON FLOAT
+========================= */
+
+.current__icon {
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* =========================
+   FORECAST CARDS POLISH
+========================= */
+
+.daily__day {
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+  transition: 0.3s ease;
+}
+
+.daily__day:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.07);
+}
+
+/* =========================
+   SCROLLBAR BEAUTY
+========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1224;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #000000, #000000);
+  border-radius: 50px;
+}
+/* =========================
+   SOFT PREMIUM ANIMATIONS
+========================= */
+
+/* دخول ناعم لكل الصفحة */
+body {
+  animation: pageFade 0.8s ease-out;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* حركة خفيفة للكروت عند التحميل */
+.block,
+.current__weather {
+  animation: cardIn 0.6s ease-out both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* تأخير بسيط للكروت (إحساس احترافي) */
+.current__condition:nth-child(1) { animation-delay: 0.1s; }
+.current__condition:nth-child(2) { animation-delay: 0.2s; }
+.current__condition:nth-child(3) { animation-delay: 0.3s; }
+.current__condition:nth-child(4) { animation-delay: 0.4s; }
+
+/* hover حركة ناعمة بدل القفز */
+.block,
+.hero__button,
+.daily__day {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* نبض خفيف لزر البحث (premium feel) */
+.hero__button {
+  animation: pulseGlow 3s infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  }
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* حركة خفيفة للخلفية (إحساس حي) */
+body::before,
+body::after {
+  animation: floatBg 8s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* تقليل الحركة للي ما يحبوا الأنيميشن */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================
+   CURSOR GLOW EFFECT
+========================= */
+
+.cursor-glow {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(56,189,248,0.8),
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  filter: blur(2px);
+  mix-blend-mode: screen;
+}
+/* آخر ملف CSS */
+
+.current__weather {
+  background: linear-gradient(
+    135deg,
+    rgba(53, 2, 2, 0.945),
+    rgba(52, 2, 3, 0.18),
+    rgba(60, 10, 17, 0.12)
+  ) !important;
+
+  border: 1px solid rgba(96, 34, 34, 0.12) !important;
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.4),
+    inset 0 0 20px rgba(255,255,255,0.05);
+
+  border-radius: 28px !important;
+}
+/* ===== CLOCK WRAPPER ===== */
+.clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== CLOCK ===== */
+.clock {
+  width: 90px;
+  height: 90px;
+  position: relative;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* الأرقام */
+.clock .number {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 8px;
+  color: white;
+  transform: rotate(calc(var(--i) * 30deg));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+/* ===== العقارب (مهم: بالنص 100%) ===== */
+.hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%);
+}
+
+/* ساعة */
+.hour {
+  width: 2px;
+  height: 20px;
+  background: white;
+}
+
+/* دقيقة */
+.minute {
+  width: 2px;
+  height: 28px;
+  background: #60a5fa;
+}
+
+/* ثانية */
+.second {
+  width: 1px;
+  height: 32px;
+  background: #ef4444;
+}
+
+/* النقطة الوسط */
+.center-dot {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ===== DIGITAL TIME ===== */
+.digital-time {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  letter-spacing: 1px;
+}
+#dvCurrTemp {
+  text-shadow: 0 0 20px rgba(56,189,248,0.6);
+  animation: pulseTemp 2s infinite;
+}
+
+@keyframes pulseTemp {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+.welcome-screen{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  animation: fadeOut 3s ease forwards;
+}
+
+.welcome-box{
+  text-align: center;
+  padding: 30px 50px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  color: white;
+}
+
+/* تظهر ثابتة بدون تحريك */
+.welcome-box h1,
+.welcome-box p{
+  animation: none;
+}
+
+/* اختفاء فقط */
+@keyframes fadeOut{
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
